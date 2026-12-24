@@ -1,0 +1,14 @@
+issue_or_step,rule_and_assumption,count_or_rows_affected,action
+Exact duplicate rows,Remove exact repeated records before customer-level deduplication.,45,Removed exact duplicate rows.
+Repeated customer IDs,Keep the row with the newest last_updated value after removing exact duplicates.,18,One row per customer_id.
+City spelling/alias variants,"Map known aliases, capitalization variants and whitespace to the 18 dictionary city names.",311,Standardized city labels.
+Contract label variants,Map M2M/Monthly/month to month to Month-to-month; 1 year/12 months to One year; 2 year/24 months to Two year.,1805,Standardized contract labels.
+Churn label variants,Map yes/Y/1/TRUE to Yes and no/N/0/FALSE to No.,2273,Standardized churn labels.
+Monthly charge out of range,"Strip currency text and commas; values outside 299–2500 are blanked, not guessed.",5,Invalid values set blank.
+Tenure outside range,Values outside 0–120 months are blanked.,10,Invalid values set blank.
+Support tickets outside range,Values outside 0–60 are blanked.,2,Invalid values set blank.
+Outages outside range,Values outside 0–60 are blanked.,0,Invalid values set blank.
+Speed test outside range,Values outside 1–150 percent are blanked; values above 110 remain flagged as unusual but plausible.,5,Invalid values set blank.
+Late payments outside range,Values outside 0–12 are blanked.,0,Invalid values set blank.
+Mixed date formats,"Parse mixed ISO, day-first slash and day-month-name formats, then write YYYY-MM-DD.",601,Dates standardized.
+Missing values retained,"Do not drop rows or invent replacements; blank unknown payment method, age band, total charges, etc. remain missing.",4624,"Missing values documented, not imputed."
